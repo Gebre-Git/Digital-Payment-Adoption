@@ -43,6 +43,11 @@ def fit(train, model, N, treatment):
     """Fit seven post-initial observations. The initial threshold is fixed."""
     if not train.split.eq("train").all() or train.months.tolist() != list(range(0, 43, 6)):
         raise ValueError("Expected only the eight training periods")
+    return fit_history(train, model, N, treatment)
+
+
+def fit_history(train, model, N, treatment):
+    """Fit a supplied chronological prefix, excluding the fixed initial state."""
     t = train.months.to_numpy()[1:]
     y = train.millions.to_numpy()[1:]
     lower = train.qualifier.eq("gt").to_numpy()[1:]
