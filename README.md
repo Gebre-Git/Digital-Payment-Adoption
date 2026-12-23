@@ -10,7 +10,7 @@ million registrations. Two forecasts provide a limited check on future performan
 
 ![Three fitted curves with Telebirr training observations through December 2024 and two 2025 forecasts](outputs/figures/03_telebirr_model_fit.png)
 
-[Research notebook](notebooks/adoption.ipynb) · [Results and interpretation](docs/results.md) · [All six figures](outputs/figures/overview.png)
+[Research notebook](notebooks/adoption.ipynb) · [Results and interpretation](docs/results.md) · [Original six figures](outputs/figures/overview.png)
 
 ## Data and study design
 
@@ -66,7 +66,7 @@ adoption in 45.01 months. Doubling $p$ alone reduces this to 35.60 months.
 Doubling $q$ alone reduces it to 26.99 months. These are controlled
 [theoretical scenarios](outputs/theoretical_results.csv) with illustrative parameters.
 
-### Telebirr forecasts
+### Original 2025 holdout
 
 Nonnegative nonlinear least squares used multiple deterministic starts for
 each of 18 fits. The central proxy results below report training and test
@@ -87,6 +87,24 @@ at the highest ceiling under one-sided penalties.
 
 [All 18 fits](outputs/model_comparison.csv) · [Forecasts by date](outputs/test_predictions.csv) · [Monthly curves](outputs/fitted_curves.csv) · [Regression methods](outputs/regression_summary.md)
 
+### Extended validation
+
+A linear benchmark continues the last two observations' slope. With both
+2025 forecasts frozen in December 2024, its MAE was 0.775 million versus
+0.634 million for Bass. A separate expanding window starts with five
+observations, predicts one half-year ahead and adds each new observation
+before the next forecast. The ceilings are retrospective assumptions for
+origins before December 2024.
+
+Bass had the lowest central MAE across five targets (0.697 million versus
+0.838 for linear). **Linear was closer on three dates.** Excluding the
+December 2024 lower bound from scoring shifted the advantage to linear
+(0.4225 versus 0.7785 million). Only four targets remain in that comparison.
+
+![Mean absolute errors for the original holdout and two expanding-window score sets](outputs/figures/07_validation_comparison.png)
+
+[Predictions](outputs/validation_predictions.csv) · [Metrics](outputs/validation_metrics.csv) · [Errors by date](outputs/figures/08_expanding_errors.png)
+
 ## Reproduce the analysis
 
 Run from the repository root. The workflow uses the bundled data and
@@ -99,6 +117,8 @@ python -m pip install -r requirements.txt
 python -m src.experiments
 python -m src.regression
 python -m src.plots
+python -m src.validation
+python -m src.validation_plots
 python -m pytest -q
 ```
 
@@ -121,12 +141,12 @@ notebooks/         End-to-end Jupyter workflow
 src/               Analytical models, experiments, regression and plotting
 tests/             Data, numerical, holdout and export checks
 outputs/           Results tables and regression summary
-outputs/figures/   Six figures in three formats and a contact sheet
+outputs/figures/   Eight figures in three formats and the original contact sheet
 ```
 
 ## Limitations and future research
 
-Use the central Bass fit as a provisional benchmark. Aggregate associations
+Compare Bass with linear extrapolation on future reporting periods. Aggregate associations
 cannot establish causal effects of promotion or peer influence. The analysis
 has no cost data. Voice subscriptions may overstate the number of eligible
 individuals, and account removals violate the assumption of irreversible adoption.

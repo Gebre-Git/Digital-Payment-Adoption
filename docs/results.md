@@ -73,3 +73,44 @@ cost efficiency would require intervention evidence and cost data.
 Run `python -m src.plots` from the repository root to rebuild the
 [figure overview](../outputs/figures/overview.png) and individual graphics
 from saved results without fitting models.
+
+## Extended validation against linear extrapolation
+
+The linear benchmark extends the slope of the last two available totals
+without a ceiling. In the original December 2024 freeze, 47.5 and 51.5
+million imply a six-month gain of 4 million. Forecasts of 55.5 and 59.5
+million give MAE 0.775 million, RMSE 0.783 million and MAPE 1.36%.
+Both forecasts use the same history. The original nonlinear results are unchanged.
+
+For the expanding window, start with five observations through June 2023.
+Predict the next six-month total, then add that observation and refit.
+The five targets span December 2023 through December 2025. Only the last
+fit includes June 2025. The two designs share dates and must not be pooled.
+June 2026 stays excluded. All extended fits use published thresholds as proxies.
+
+| Model | MAE (millions) | RMSE (millions) | MAPE | MAE excluding the lower-bound target |
+|---|---:|---:|---:|---:|
+| Bass | 0.697 | 0.827 | 1.47% | 0.7785 |
+| Linear | 0.838 | 1.189 | 1.64% | 0.4225 |
+| External only | 3.680 | 3.711 | 7.34% | 3.6725 |
+| Logistic | 5.463 | 5.484 | 10.93% | 5.3778 |
+
+At the central ceiling, linear extrapolation is closer on three of five
+[forecast dates](../outputs/figures/08_expanding_errors.png). December 2024
+drives the [aggregate ranking](../outputs/figures/07_validation_comparison.png).
+Linear predicts 54.00 million and Bass 51.87 million against a published
+lower bound of 51.5 million. Both clear the threshold, so the true errors
+are unknown. Omitting this target from scoring alone reverses the ranking.
+The threshold remains in later training histories.
+
+The ceilings derive from December 2024 information. For earlier origins
+they are retrospective assumptions, so those comparisons cannot establish
+real-time forecasting performance. No future registration totals enter a fit.
+Across the other two ceilings, Bass MAE rises to 1.178 million (62.16)
+and 1.040 million (77.70), both above linear's 0.838 million. Keep linear
+as a short-term benchmark and compare both approaches prospectively.
+
+[Individual forecasts](../outputs/validation_predictions.csv) include the
+cutoff, history length and target qualifier. [Aggregate metrics](../outputs/validation_metrics.csv)
+use a blank ceiling for linear. The expanding_reported rows rescore the
+same predictions on the four targets without a greater-than qualifier.
