@@ -1,0 +1,12 @@
+period,months,provider,country,millions,qualifier,source_label,split,report,source_url
+2021-06-30,0,telebirr,Ethiopia,6.58,gt,subscribers,train,2020/21 FY,https://www.ethiotelecom.et/%E1%8B%A8%E1%8A%A2%E1%89%B5%E1%8B%AE-%E1%89%B4%E1%88%8C%E1%8A%AE%E1%88%9D-2013-%E1%8B%93-%E1%88%9D-%E1%8B%93%E1%88%98%E1%89%B3%E1%8B%8A-%E1%8B%A8%E1%88%A5%E1%88%AB-%E1%8A%A0%E1%8D%88%E1%8C%BB%E1%8C%B8/
+2021-12-31,6,telebirr,Ethiopia,13,gt,subscribers,train,2021/22 H1,https://www.ethiotelecom.et/%E1%8B%A8%E1%8A%A2%E1%89%B5%E1%8B%AE-%E1%89%B4%E1%88%8C%E1%8A%AE%E1%88%9D-%E1%8B%A82014-%E1%89%A0%E1%8C%80%E1%89%B5-%E1%8B%93%E1%88%98%E1%89%B5-%E1%8B%A8%E1%88%98%E1%8C%80%E1%88%98%E1%88%AA%E1%8B%AB/3/
+2022-06-30,12,telebirr,Ethiopia,21.8,gt,subscribers,train,2021/22 FY,https://www.ethiotelecom.et/ethio-telecom-2014-efy-2021-22-annual-business-performance-summary-report/
+2022-12-31,18,telebirr,Ethiopia,27.2,gt,customers,train,2022/23 H1,https://www.ethiotelecom.et/2015-efy-2022-23-first-half-year-business-performance-summary-report/2/
+2023-06-30,24,telebirr,Ethiopia,34.3,reported,subscribers,train,2022/23 FY,https://www.ethiotelecom.et/ethio-telecom-2022-23-annual-business-performance/4/
+2023-12-31,30,telebirr,Ethiopia,41,reported,customers,train,2023/24 H1,https://www.ethiotelecom.et/ethio-telecom-2023-24-semi-annual-business-performance/5/
+2024-06-30,36,telebirr,Ethiopia,47.5,reported,subscribers,train,2023/24 FY,https://www.ethiotelecom.et/ethio-telecom-2023-2024-annual-business-performance-report/3/
+2024-12-31,42,telebirr,Ethiopia,51.5,gt,customers,train,2024/25 H1,https://www.ethiotelecom.et/ethio-telecom-2024-25-semi-annual-business-performance-report/5/
+2025-06-30,48,telebirr,Ethiopia,54.84,reported,service users,test,2024/25 FY,https://www.ethiotelecom.et/2024-25-fiscal-year-annual-performance-and-three-year-lead-growth-strategy-performance/5/
+2025-12-31,54,telebirr,Ethiopia,58.61,reported,service users,test,2025/26 H1,https://www.ethiotelecom.et/ethio-telecom-2025-26-fiscal-year-first-half-year-business-performance-report/
+2026-06-30,60,telebirr,Ethiopia,60.6,reported,customers onboarded,context,2025/26 FY,https://www.ethiotelecom.et/2025-26-budget-year-annual-business-performance-report/
