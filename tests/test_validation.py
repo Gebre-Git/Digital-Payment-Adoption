@@ -52,7 +52,8 @@ def test_holdout_matches_original(results):
     expected = original.query("treatment == 'proxy'").set_index(keys).sort_index()
     actual = rows.query("protocol == 'holdout' and model != 'linear'").set_index(keys).sort_index()
     pd.testing.assert_index_equal(actual.index, expected.index)
-    np.testing.assert_allclose(actual.predicted, expected.predicted, atol=1e-9, rtol=0)
+    # Allow platform-dependent optimizer rounding up to 0.1 registration (in millions).
+    np.testing.assert_allclose(actual.predicted, expected.predicted, atol=1e-7, rtol=0)
 
 
 def test_summary(results):

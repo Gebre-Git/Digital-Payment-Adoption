@@ -1,6 +1,2 @@
-numpy
-pandas
-scipy
-matplotlib
-pytest
-jupyter
+-r requirements-test.txt
+jupyter==1.1.1

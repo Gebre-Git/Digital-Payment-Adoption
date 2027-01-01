@@ -10,7 +10,7 @@ million registrations. Two forecasts provide a limited check on future performan
 
 ![Three fitted curves with Telebirr training observations through December 2024 and two 2025 forecasts](outputs/figures/03_telebirr_model_fit.png)
 
-[Research notebook](notebooks/adoption.ipynb) · [Results and interpretation](docs/results.md) · [Original six figures](outputs/figures/overview.png)
+[Verify the project](#verify-the-project) · [Research notebook](notebooks/adoption.ipynb) · [Results and interpretation](docs/results.md) · [Original six figures](outputs/figures/overview.png)
 
 ## Data and study design
 
@@ -105,6 +105,36 @@ December 2024 lower bound from scoring shifted the advantage to linear
 
 [Predictions](outputs/validation_predictions.csv) · [Metrics](outputs/validation_metrics.csv) · [Errors by date](outputs/figures/08_expanding_errors.png)
 
+## Verify the project
+
+From the repository root, run `python -m src.check_evidence` with Python 3.14.
+This offline check uses only the standard library. It compares the CSV with
+the [evidence guide](docs/sources.md) and checks both files against the
+SHA-256 digests of the supplied originals. It verifies eight training dates,
+two 2025 test dates, the June 2026 context row and all five lower bounds.
+
+A failure exits with status 1. Compare the named file with the original in
+commit `8941bed` before accepting any replacement. Check line endings if the
+text looks identical. The check verifies the local snapshot only and does
+not contact the publisher.
+
+To run the same tests as GitHub Actions without installing Jupyter, use a
+fresh environment in a POSIX shell.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-test.txt
+python -m pip check
+MPLBACKEND=Agg python -m pytest -q
+git diff --exit-code --stat HEAD
+```
+
+Run the last command from a clean checkout to detect changes to tracked
+files during testing. Before committing, clear notebook outputs and review
+`git diff --cached` for student IDs and private material. The automated
+notebook check only detects saved code outputs.
+
 ## Reproduce the analysis
 
 Run from the repository root. The workflow uses the bundled data and
@@ -129,8 +159,8 @@ and exports 300 DPI PNGs, editable SVGs and vector PDFs.
 
 Verified with Python 3.14.10, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1,
 Matplotlib 3.11.2, pytest 9.2.0 and Jupyter 1.1.1. The
-[requirements](requirements.txt) allow other versions, so numerical rounding
-and rendering may vary.
+[requirements](requirements.txt) pin these direct dependencies. Transitive
+dependencies, platform libraries and fonts can still affect results and rendering.
 
 ## Repository structure
 
